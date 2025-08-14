@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "vosk-server": "python vosk_server.py",
+    "dev": "concurrently \"npm:vite\" \"npm:backend-server\"",
+    "vite": "vite",
+    "backend-server": "python main.py",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

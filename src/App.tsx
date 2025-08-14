@@ -37,7 +37,8 @@ function App() {
   const audioProcessorRef = useRef<any>(null);
 
   // WebSocket connection
-  const { sendMessage, lastMessage, connectionStatus } = useWebSocketConnection('ws://localhost:3001');
+  const WEBSOCKET_URL = import.meta.env.VITE_WEBSOCKET_URL || 'ws://localhost:3001/ws';
+  const { sendMessage, lastMessage, connectionStatus } = useWebSocketConnection(WEBSOCKET_URL);
 
   // Handle incoming WebSocket messages
   useEffect(() => {
